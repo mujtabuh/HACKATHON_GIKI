@@ -1,0 +1,10 @@
+{
+  "name": "HaqAI — Your Voice. Your Rights.",
+  "short_name": "HaqAI",
+  "description": "Independent AI citizen assistance for welfare access in Pakistan",
+  "start_url": "/#/home",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#064e3b",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

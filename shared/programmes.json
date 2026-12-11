@@ -1,0 +1,370 @@
+[
+  {
+    "id": "bisp-nser-registration",
+    "shortName": "NSER Survey",
+    "name": { "en": "NSER Household Survey Registration (BISP)", "ur": "این ایس ای آر گھریلو سروے رجسٹریشن (بی آئی ایس پی)" },
+    "category": ["cash", "general"],
+    "description": {
+      "en": "The National Socio-Economic Registry (NSER) household survey is the entry point for BISP programmes. BISP selects households using a Proxy Means Test (PMT) score calculated from this survey.",
+      "ur": "نیشنل سوشیو اکنامک رجسٹری (این ایس ای آر) کا گھریلو سروے بی آئی ایس پی پروگراموں کا پہلا قدم ہے۔ بی آئی ایس پی اسی سروے سے حاصل شدہ پی ایم ٹی اسکور کی بنیاد پر گھرانوں کا انتخاب کرتا ہے۔"
+    },
+    "provinces": "all",
+    "beneficiaries": { "en": "Households that have not been surveyed, or whose survey information may be outdated.", "ur": "وہ گھرانے جن کا سروے نہیں ہوا یا جن کی معلومات پرانی ہو سکتی ہیں۔" },
+    "keywords": ["nser", "survey", "registration", "register", "registered", "sarvey", "registration nahi", "rajistration", "سروے", "رجسٹریشن", "bisp", "benazir", "8171"],
+    "hardConditions": [],
+    "officialVerification": [
+      { "en": "Whether your household is already in the NSER, and whether its information needs updating, can only be confirmed by BISP/NADRA.", "ur": "آپ کا گھرانہ این ایس ای آر میں پہلے سے موجود ہے یا نہیں، اور معلومات کو اپ ڈیٹ کرنے کی ضرورت ہے یا نہیں، اس کی تصدیق صرف بی آئی ایس پی/نادرا کر سکتے ہیں۔" }
+    ],
+    "relevanceSignals": [
+      { "label": { "en": "Household not yet registered with BISP", "ur": "گھرانہ ابھی بی آئی ایس پی میں رجسٹرڈ نہیں" }, "rule": { "field": "bispStatus", "op": "eq", "value": "not_registered" } },
+      { "label": { "en": "Household registered but not currently a beneficiary", "ur": "گھرانہ رجسٹرڈ ہے مگر مستحق قرار نہیں پایا" }, "rule": { "field": "bispStatus", "op": "eq", "value": "registered_not_beneficiary" } }
+    ],
+    "decision": "official_registry",
+    "documents": [
+      { "en": "CNIC of the applicant (confirm the complete list at the registration centre)", "ur": "درخواست گزار کا شناختی کارڈ (مکمل فہرست رجسٹریشن مرکز سے تصدیق کریں)" }
+    ],
+    "procedure": [
+      { "en": "Find your nearest NSER registration centre using the official centre list linked from bisp.gov.pk.", "ur": "bisp.gov.pk پر دی گئی سرکاری فہرست سے اپنا قریبی این ایس ای آر رجسٹریشن مرکز تلاش کریں۔" },
+      { "en": "Visit the centre / BISP tehsil office and complete the household survey.", "ur": "مرکز یا بی آئی ایس پی تحصیل دفتر جا کر گھریلو سروے مکمل کروائیں۔" },
+      { "en": "Later, check your household status on the official 8171 web portal using your CNIC.", "ur": "بعد میں اپنے شناختی کارڈ نمبر سے سرکاری 8171 ویب پورٹل پر اپنی حیثیت چیک کریں۔" }
+    ],
+    "checklist": [
+      { "id": "identified", "kind": "step", "label": { "en": "Programme identified", "ur": "پروگرام کی نشاندہی ہو گئی" }, "autoWhen": { "field": "assistanceTypes", "op": "truthy" } },
+      { "id": "cnic", "kind": "document", "label": { "en": "Valid CNIC available", "ur": "کارآمد شناختی کارڈ موجود ہے" }, "autoWhen": { "field": "hasCNIC", "op": "eq", "value": true } },
+      { "id": "centre", "kind": "info", "label": { "en": "Nearest registration centre found", "ur": "قریبی رجسٹریشن مرکز معلوم کر لیا" } },
+      { "id": "survey", "kind": "step", "label": { "en": "Household survey completed", "ur": "گھریلو سروے مکمل ہو گیا" } },
+      { "id": "status", "kind": "verification", "label": { "en": "Status checked on 8171 portal", "ur": "8171 پورٹل پر حیثیت چیک کر لی" } }
+    ],
+    "barriers": [
+      { "id": "not-surveyed", "keywords": ["not registered", "registration nahi", "survey nahi", "sarvey", "record not found", "data not found", "ریکارڈ"],
+        "title": { "en": "Household record not found", "ur": "گھرانے کا ریکارڈ نہیں ملا" },
+        "explanation": { "en": "If the 8171 portal cannot find your household, it may not have been surveyed in the NSER. This must be confirmed by BISP.", "ur": "اگر 8171 پورٹل آپ کا گھرانہ نہیں ڈھونڈ پاتا تو ممکن ہے کہ آپ کا این ایس ای آر سروے نہ ہوا ہو۔ اس کی تصدیق بی آئی ایس پی ہی کر سکتا ہے۔" },
+        "steps": [
+          { "en": "Re-check the CNIC number you entered on the 8171 portal.", "ur": "8171 پورٹل پر درج کیا گیا شناختی کارڈ نمبر دوبارہ چیک کریں۔" },
+          { "en": "Visit the nearest NSER registration centre (official list linked on bisp.gov.pk) and ask whether your household needs to be surveyed.", "ur": "قریبی این ایس ای آر مرکز جائیں (فہرست bisp.gov.pk پر) اور پوچھیں کہ کیا آپ کے گھرانے کا سروے ضروری ہے۔" }
+        ] }
+    ],
+    "sources": [
+      { "label": "BISP official website", "url": "https://bisp.gov.pk/" },
+      { "label": "NSER registration centres (linked from bisp.gov.pk; did not open in our test — may only work inside Pakistan)", "url": "https://nser.nadra.gov.pk/nsersurvey/bispnsersurveycenters" },
+      { "label": "BISP 8171 eligibility portal", "url": "https://8171.bisp.gov.pk/" }
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "verifiedOn": "2026-12-12",
+      "note": { "en": "PMT-based selection and the 8171 portal were confirmed on bisp.gov.pk. The registration-centre list was linked from the official site but its contents were not reviewed.", "ur": "پی ایم ٹی پر مبنی انتخاب اور 8171 پورٹل کی تصدیق bisp.gov.pk سے کی گئی۔ رجسٹریشن مراکز کی فہرست کا لنک سرکاری ویب سائٹ پر موجود ہے مگر اس کے مندرجات کا جائزہ نہیں لیا گیا۔" }
+    }
+  },
+  {
+    "id": "bisp-kafaalat",
+    "shortName": "BISP Kafaalat",
+    "name": { "en": "Benazir Kafaalat (BISP)", "ur": "بینظیر کفالت (بی آئی ایس پی)" },
+    "category": ["cash"],
+    "description": {
+      "en": "Quarterly unconditional cash assistance for households selected through the NSER survey using a Proxy Means Test (PMT) score.",
+      "ur": "این ایس ای آر سروے اور پی ایم ٹی اسکور کے ذریعے منتخب گھرانوں کے لیے سہ ماہی غیر مشروط مالی امداد۔"
+    },
+    "provinces": "all",
+    "beneficiaries": { "en": "Low-income households selected by BISP through the NSER PMT score.", "ur": "کم آمدنی والے گھرانے جنہیں بی آئی ایس پی نے این ایس ای آر پی ایم ٹی اسکور کے ذریعے منتخب کیا ہو۔" },
+    "keywords": ["kafaalat", "kafalat", "bisp", "benazir", "8171", "cash", "paisay", "paise", "madad", "imdad", "amdani", "income", "ghareeb", "gharib", "financial assistance", "maali", "کفالت", "بینظیر", "امداد", "پیسے", "آمدنی", "رقم"],
+    "hardConditions": [],
+    "officialVerification": [
+      { "en": "BISP decides eligibility using your household's PMT score from the NSER survey. The official page states a cut-off of 32 (37 for households with a differently-abled person). HaqAI cannot see or calculate your PMT score.", "ur": "بی آئی ایس پی اہلیت کا فیصلہ این ایس ای آر سروے سے حاصل شدہ پی ایم ٹی اسکور پر کرتا ہے۔ سرکاری صفحے کے مطابق حد 32 ہے (معذور فرد والے گھرانوں کے لیے 37)۔ HaqAI آپ کا پی ایم ٹی اسکور نہ دیکھ سکتا ہے نہ حساب کر سکتا ہے۔" },
+      { "en": "Payment is released after biometric verification at the designated bank.", "ur": "ادائیگی نامزد بینک میں بائیومیٹرک تصدیق کے بعد ہوتی ہے۔" }
+    ],
+    "relevanceSignals": [
+      { "label": { "en": "Daily-wage, informal or no employment", "ur": "دیہاڑی دار، غیر رسمی یا بے روزگار" }, "rule": { "field": "employment", "op": "in", "value": ["daily_wage", "informal", "unemployed"] } },
+      { "label": { "en": "Widowed or divorced", "ur": "بیوہ یا طلاق یافتہ" }, "rule": { "field": "maritalStatus", "op": "in", "value": ["widowed", "divorced"] } },
+      { "label": { "en": "Differently-abled person in household (official page states a relaxed cut-off)", "ur": "گھر میں معذور فرد (سرکاری صفحے کے مطابق نرم حد)" }, "rule": { "field": "hasDisabilityInHousehold", "op": "eq", "value": true } },
+      { "label": { "en": "Large household (5 or more people)", "ur": "بڑا گھرانہ (5 یا زیادہ افراد)" }, "rule": { "field": "householdSize", "op": "gte", "value": 5 } },
+      { "label": { "en": "Living in rented housing", "ur": "کرائے کے مکان میں رہائش" }, "rule": { "field": "housing", "op": "in", "value": ["rented", "homeless"] } }
+    ],
+    "decision": "official_registry",
+    "documents": [
+      { "en": "CNIC (needed to check status on the 8171 portal)", "ur": "شناختی کارڈ (8171 پورٹل پر حیثیت چیک کرنے کے لیے)" },
+      { "en": "Full registration document list: see BISP's official 'Kafaalat Registration Process' document or ask at the tehsil office", "ur": "رجسٹریشن کے مکمل کاغذات: بی آئی ایس پی کی سرکاری 'کفالت رجسٹریشن پراسیس' دستاویز دیکھیں یا تحصیل دفتر سے معلوم کریں" }
+    ],
+    "procedure": [
+      { "en": "Check your household's status on the official 8171 portal (8171.bisp.gov.pk) with your CNIC.", "ur": "سرکاری 8171 پورٹل (8171.bisp.gov.pk) پر شناختی کارڈ نمبر سے اپنے گھرانے کی حیثیت چیک کریں۔" },
+      { "en": "If not surveyed, complete the NSER survey at a registration centre or BISP tehsil office.", "ur": "اگر سروے نہیں ہوا تو رجسٹریشن مرکز یا بی آئی ایس پی تحصیل دفتر میں این ایس ای آر سروے کروائیں۔" },
+      { "en": "If selected, collect payment after biometric verification (HBL in Punjab, Sindh, Balochistan; Bank Alfalah in KP, GB, AJK — as stated on bisp.gov.pk).", "ur": "منتخب ہونے پر بائیومیٹرک تصدیق کے بعد رقم وصول کریں (پنجاب، سندھ، بلوچستان میں ایچ بی ایل؛ کے پی، جی بی، آزاد کشمیر میں بینک الفلاح — bisp.gov.pk کے مطابق)۔" }
+    ],
+    "benefitNote": { "en": "The official page stated Rs. 8,500 per beneficiary per quarter on the verification date. Amounts can change — confirm with BISP.", "ur": "تصدیق کی تاریخ پر سرکاری صفحے کے مطابق فی مستحق فی سہ ماہی 8,500 روپے۔ رقم تبدیل ہو سکتی ہے — بی آئی ایس پی سے تصدیق کریں۔" },
+    "checklist": [
+      { "id": "identified", "kind": "step", "label": { "en": "Programme identified", "ur": "پروگرام کی نشاندہی ہو گئی" }, "autoWhen": { "field": "assistanceTypes", "op": "truthy" } },
+      { "id": "cnic", "kind": "document", "label": { "en": "Valid CNIC available", "ur": "کارآمد شناختی کارڈ موجود ہے" }, "autoWhen": { "field": "hasCNIC", "op": "eq", "value": true } },
+      { "id": "household", "kind": "info", "label": { "en": "Household details provided", "ur": "گھرانے کی تفصیلات فراہم کر دیں" }, "autoWhen": { "field": "householdSize", "op": "gte", "value": 1 } },
+      { "id": "nser", "kind": "step", "label": { "en": "NSER survey completed", "ur": "این ایس ای آر سروے مکمل" }, "autoWhen": { "field": "bispStatus", "op": "in", "value": ["beneficiary", "registered_not_beneficiary"] } },
+      { "id": "8171", "kind": "verification", "label": { "en": "Official eligibility checked on 8171 portal", "ur": "8171 پورٹل پر سرکاری اہلیت چیک کر لی" } },
+      { "id": "biometric", "kind": "step", "label": { "en": "Biometric verification at bank done", "ur": "بینک میں بائیومیٹرک تصدیق ہو گئی" } }
+    ],
+    "barriers": [
+      { "id": "household-not-verified", "keywords": ["could not be verified", "verification unsuccessful", "not verified", "household information", "not eligible", "ineligible", "pmt", "reject", "rejected", "mustahiq nahi", "ahl nahi", "تصدیق نہیں", "نااہل", "مستحق نہیں", "مسترد"],
+        "title": { "en": "Household not selected / information could not be verified", "ur": "گھرانہ منتخب نہیں ہوا / معلومات کی تصدیق نہ ہو سکی" },
+        "explanation": { "en": "BISP selection depends on the household's NSER survey data and PMT score. Outdated or inconsistent household data is one possible explanation, but only BISP can confirm the actual reason.", "ur": "بی آئی ایس پی کا انتخاب گھرانے کے این ایس ای آر سروے ڈیٹا اور پی ایم ٹی اسکور پر منحصر ہے۔ پرانا یا غیر مطابق ڈیٹا ایک ممکنہ وجہ ہو سکتی ہے، مگر اصل وجہ صرف بی آئی ایس پی بتا سکتا ہے۔" },
+        "steps": [
+          { "en": "Confirm the exact status and reason on the official 8171 portal or by calling the BISP toll-free helpline 0800-26477 (listed on bisp.gov.pk).", "ur": "سرکاری 8171 پورٹل پر یا بی آئی ایس پی ٹول فری ہیلپ لائن 0800-26477 (bisp.gov.pk پر درج) پر کال کر کے اصل حیثیت اور وجہ کی تصدیق کریں۔" },
+          { "en": "Check that every family member's CNIC / B-Form details are registered correctly with NADRA.", "ur": "تصدیق کریں کہ گھر کے ہر فرد کا شناختی کارڈ / ب فارم نادرا میں درست درج ہے۔" },
+          { "en": "Visit the BISP tehsil office or NSER registration centre and ask whether your household survey can be updated.", "ur": "بی آئی ایس پی تحصیل دفتر یا این ایس ای آر مرکز جا کر پوچھیں کہ کیا آپ کا گھریلو سروے اپ ڈیٹ ہو سکتا ہے۔" },
+          { "en": "If you believe the decision is wrong, submit a written request for review to the BISP office and keep a copy.", "ur": "اگر آپ سمجھتے ہیں کہ فیصلہ غلط ہے تو بی آئی ایس پی دفتر میں نظرثانی کی تحریری درخواست جمع کرائیں اور اس کی نقل اپنے پاس رکھیں۔" }
+        ] },
+      { "id": "biometric-failed", "keywords": ["biometric", "thumb", "angootha", "fingerprint", "بائیومیٹرک", "انگوٹھا", "انگلی"],
+        "title": { "en": "Biometric verification failed at payment point", "ur": "ادائیگی کے مقام پر بائیومیٹرک تصدیق ناکام" },
+        "explanation": { "en": "Payment is released only after biometric verification. Failure can have several causes; BISP or the bank must confirm what applies.", "ur": "ادائیگی صرف بائیومیٹرک تصدیق کے بعد ہوتی ہے۔ ناکامی کی کئی وجوہات ہو سکتی ہیں؛ بی آئی ایس پی یا بینک ہی بتا سکتے ہیں۔" },
+        "steps": [
+          { "en": "Ask the bank staff to record the failure and tell you the reason shown.", "ur": "بینک عملے سے کہیں کہ ناکامی درج کریں اور دکھائی گئی وجہ بتائیں۔" },
+          { "en": "Contact the BISP helpline 0800-26477 or tehsil office and ask what alternative verification is available.", "ur": "بی آئی ایس پی ہیلپ لائن 0800-26477 یا تحصیل دفتر سے رابطہ کر کے متبادل تصدیق کا طریقہ پوچھیں۔" }
+        ] },
+      { "id": "payment-not-received", "keywords": ["payment", "not received", "nahi mili", "raqam", "qist", "رقم", "قسط", "نہیں ملی"],
+        "title": { "en": "Payment not received", "ur": "رقم موصول نہیں ہوئی" },
+        "explanation": { "en": "Payments follow BISP's quarterly schedule and biometric verification. The reason for a missing payment must be confirmed with BISP.", "ur": "ادائیگیاں بی آئی ایس پی کے سہ ماہی شیڈول اور بائیومیٹرک تصدیق کے مطابق ہوتی ہیں۔ رقم نہ ملنے کی وجہ بی آئی ایس پی سے معلوم کریں۔" },
+        "steps": [
+          { "en": "Check your current status on the 8171 portal.", "ur": "8171 پورٹل پر اپنی موجودہ حیثیت چیک کریں۔" },
+          { "en": "Register a complaint with the BISP helpline 0800-26477 and note the complaint number.", "ur": "بی آئی ایس پی ہیلپ لائن 0800-26477 پر شکایت درج کروائیں اور شکایت نمبر لکھ لیں۔" }
+        ] }
+    ],
+    "sources": [
+      { "label": "BISP – Benazir Kafaalat (official)", "url": "https://bisp.gov.pk/Detail/YTgzNjkxM2YtN2ViMC00MjA5LWI0MDMtNzM4ZWJmMGVlNzc5" },
+      { "label": "BISP 8171 eligibility portal", "url": "https://8171.bisp.gov.pk/" }
+    ],
+    "verification": {
+      "status": "verified_official",
+      "verifiedOn": "2026-12-12",
+      "note": { "en": "PMT cut-offs, stipend amount, payment banks and helpline were read from bisp.gov.pk on the verification date.", "ur": "پی ایم ٹی حد، وظیفے کی رقم، ادائیگی بینک اور ہیلپ لائن تصدیق کی تاریخ پر bisp.gov.pk سے لیے گئے۔" }
+    }
+  },
+  {
+    "id": "bisp-taleemi-wazaif",
+    "shortName": "Taleemi Wazaif",
+    "name": { "en": "Benazir Taleemi Wazaif (BISP education stipend)", "ur": "بینظیر تعلیمی وظائف (بی آئی ایس پی)" },
+    "category": ["education", "cash"],
+    "description": {
+      "en": "Quarterly education stipends for school-going children of active Benazir Kafaalat beneficiaries, linked to school attendance.",
+      "ur": "فعال بینظیر کفالت مستحقین کے اسکول جانے والے بچوں کے لیے حاضری سے منسلک سہ ماہی تعلیمی وظائف۔"
+    },
+    "provinces": "all",
+    "beneficiaries": { "en": "Children aged 4–12 (primary), 8–18 (secondary), 13–22 (higher secondary) of active Kafaalat beneficiaries.", "ur": "فعال کفالت مستحقین کے 4 تا 12 سال (پرائمری)، 8 تا 18 سال (سیکنڈری)، 13 تا 22 سال (ہائر سیکنڈری) کے بچے۔" },
+    "keywords": ["taleem", "taleemi", "wazaif", "wazifa", "school", "school fees", "bachay", "bachon", "children", "education", "study", "parhai", "padhai", "stipend", "scholarship", "تعلیم", "تعلیمی", "وظیفہ", "وظائف", "اسکول", "بچے", "بچوں"],
+    "hardConditions": [
+      { "id": "kafaalat", "label": { "en": "Mother/guardian is an active Benazir Kafaalat beneficiary", "ur": "ماں/سرپرست فعال بینظیر کفالت مستحق ہے" },
+        "rule": { "field": "bispStatus", "op": "eq", "value": "beneficiary" },
+        "ifNotMet": { "en": "Taleemi Wazaif is only for children of active Kafaalat beneficiaries. First check Kafaalat status on the 8171 portal.", "ur": "تعلیمی وظائف صرف فعال کفالت مستحقین کے بچوں کے لیے ہیں۔ پہلے 8171 پورٹل پر کفالت کی حیثیت چیک کریں۔" } },
+      { "id": "age", "label": { "en": "Has children aged 4–22", "ur": "4 سے 22 سال کے بچے ہیں" },
+        "rule": { "field": "hasSchoolAgeChildren", "op": "eq", "value": true } },
+      { "id": "admission", "label": { "en": "Child is admitted to a school or college", "ur": "بچہ اسکول یا کالج میں داخل ہے" },
+        "rule": { "field": "childrenInSchool", "op": "eq", "value": true },
+        "ifNotMet": { "en": "Admission in a school or college is required before enrolment.", "ur": "اندراج سے پہلے اسکول یا کالج میں داخلہ ضروری ہے۔" } }
+    ],
+    "officialVerification": [
+      { "en": "The child's B-Form/CRC must be verified by NADRA.", "ur": "بچے کا ب فارم/سی آر سی نادرا سے تصدیق شدہ ہونا لازمی ہے۔" },
+      { "en": "From the second quarter, the child must attend at least 70% of school days each quarter to receive the stipend.", "ur": "دوسری سہ ماہی سے وظیفے کے لیے ہر سہ ماہی میں کم از کم 70 فیصد حاضری لازمی ہے۔" }
+    ],
+    "relevanceSignals": [
+      { "label": { "en": "Has children", "ur": "بچے ہیں" }, "rule": { "field": "childrenCount", "op": "gte", "value": 1 } },
+      { "label": { "en": "Looking for education support", "ur": "تعلیمی مدد کی تلاش" }, "rule": { "field": "assistanceTypes", "op": "in", "value": ["education"] } }
+    ],
+    "decision": "rules_then_official",
+    "documents": [
+      { "en": "CNIC of the Kafaalat beneficiary (mother/guardian)", "ur": "کفالت مستحق (ماں/سرپرست) کا شناختی کارڈ" },
+      { "en": "Child's B-Form / CRC issued by NADRA", "ur": "نادرا کا جاری کردہ بچے کا ب فارم / سی آر سی" },
+      { "en": "School/college admission slip verified by the teacher", "ur": "استاد سے تصدیق شدہ اسکول/کالج داخلہ پرچی" }
+    ],
+    "procedure": [
+      { "en": "Admit the child to a school or college.", "ur": "بچے کو اسکول یا کالج میں داخل کروائیں۔", "skipWhen": { "field": "childrenInSchool", "op": "eq", "value": true } },
+      { "en": "Get the admission slip verified by the teacher.", "ur": "داخلہ پرچی استاد سے تصدیق کروائیں۔" },
+      { "en": "Visit a BISP enrolment camp or field office together with the child and the documents.", "ur": "بچے اور کاغذات کے ساتھ بی آئی ایس پی اندراج کیمپ یا فیلڈ آفس جائیں۔" },
+      { "en": "Keep attendance at or above 70% every quarter.", "ur": "ہر سہ ماہی حاضری 70 فیصد یا زیادہ رکھیں۔" }
+    ],
+    "checklist": [
+      { "id": "identified", "kind": "step", "label": { "en": "Programme identified", "ur": "پروگرام کی نشاندہی ہو گئی" }, "autoWhen": { "field": "assistanceTypes", "op": "truthy" } },
+      { "id": "cnic", "kind": "document", "label": { "en": "Beneficiary's CNIC available", "ur": "مستحق کا شناختی کارڈ موجود ہے" }, "autoWhen": { "field": "hasCNIC", "op": "eq", "value": true } },
+      { "id": "kafaalat", "kind": "verification", "label": { "en": "Active Kafaalat status confirmed", "ur": "فعال کفالت حیثیت کی تصدیق" }, "autoWhen": { "field": "bispStatus", "op": "eq", "value": "beneficiary" } },
+      { "id": "bform", "kind": "document", "label": { "en": "Child's NADRA B-Form / CRC available", "ur": "بچے کا نادرا ب فارم / سی آر سی موجود ہے" } },
+      { "id": "admission", "kind": "document", "label": { "en": "Admission slip verified by teacher", "ur": "استاد سے تصدیق شدہ داخلہ پرچی" }, "autoWhen": { "field": "childrenInSchool", "op": "eq", "value": true } },
+      { "id": "camp", "kind": "step", "label": { "en": "Visited enrolment camp / field office", "ur": "اندراج کیمپ / فیلڈ آفس کا دورہ کر لیا" } }
+    ],
+    "barriers": [
+      { "id": "bform-not-verified", "keywords": ["b-form", "bform", "b form", "crc", "nadra", "birth", "child registration", "ب فارم", "نادرا", "پیدائش"],
+        "title": { "en": "Child's B-Form / CRC could not be verified", "ur": "بچے کے ب فارم / سی آر سی کی تصدیق نہ ہو سکی" },
+        "explanation": { "en": "The official page states NADRA verification of the child's B-Form/CRC is mandatory. A missing, unregistered or mismatched record could block enrolment — the exact cause must be confirmed.", "ur": "سرکاری صفحے کے مطابق بچے کے ب فارم/سی آر سی کی نادرا تصدیق لازمی ہے۔ ریکارڈ نہ ہونا، اندراج نہ ہونا یا معلومات میں فرق اندراج روک سکتا ہے — اصل وجہ کی تصدیق ضروری ہے۔" },
+        "steps": [
+          { "en": "Check that the child has a computerised NADRA B-Form/CRC and that the mother's CNIC is linked to it.", "ur": "تصدیق کریں کہ بچے کا کمپیوٹرائزڈ نادرا ب فارم/سی آر سی موجود ہے اور ماں کا شناختی کارڈ اس سے منسلک ہے۔" },
+          { "en": "If the B-Form is missing or details are wrong, visit a NADRA registration centre to obtain or correct it.", "ur": "اگر ب فارم موجود نہیں یا تفصیلات غلط ہیں تو نادرا مرکز جا کر بنوائیں یا درست کروائیں۔" },
+          { "en": "Return to the BISP enrolment camp / field office with the corrected B-Form, CNIC and admission slip.", "ur": "درست ب فارم، شناختی کارڈ اور داخلہ پرچی کے ساتھ دوبارہ بی آئی ایس پی اندراج کیمپ / فیلڈ آفس جائیں۔" }
+        ] },
+      { "id": "low-attendance", "keywords": ["attendance", "haazri", "hazri", "70", "absent", "compliance", "suspend", "suspended", "حاضری", "غیر حاضر", "معطل"],
+        "title": { "en": "Attendance below 70% / stipend withheld or suspended", "ur": "حاضری 70 فیصد سے کم / وظیفہ روکا یا معطل" },
+        "explanation": { "en": "The official page states at least 70% attendance per quarter is required, and children who fail attendance for three consecutive quarters are suspended.", "ur": "سرکاری صفحے کے مطابق ہر سہ ماہی کم از کم 70 فیصد حاضری لازمی ہے، اور مسلسل تین سہ ماہیوں تک حاضری پوری نہ کرنے والے بچے معطل کر دیے جاتے ہیں۔" },
+        "steps": [
+          { "en": "Ask the school to confirm the attendance recorded for the quarter.", "ur": "اسکول سے سہ ماہی کی درج شدہ حاضری کی تصدیق کروائیں۔" },
+          { "en": "If the recorded attendance is wrong, ask the teacher/head teacher for a written correction and take it to the BISP field office.", "ur": "اگر درج حاضری غلط ہے تو استاد/ہیڈ ٹیچر سے تحریری تصحیح لے کر بی آئی ایس پی فیلڈ آفس جائیں۔" },
+          { "en": "Ensure the child attends at least 70% of school days in the coming quarter.", "ur": "یقینی بنائیں کہ اگلی سہ ماہی میں بچہ کم از کم 70 فیصد دن اسکول جائے۔" }
+        ] }
+    ],
+    "sources": [
+      { "label": "BISP – Benazir Taleemi Wazaif (official)", "url": "https://bisp.gov.pk/Detail/YzNlY2Q2ZGYtNjIwZS00MjNiLWFhMmEtZGM5NWNkMjZhMjQ3" }
+    ],
+    "verification": {
+      "status": "verified_official",
+      "verifiedOn": "2026-12-12",
+      "note": { "en": "Age bands, 70% attendance rule, suspension rule and documents were read from the official BISP page.", "ur": "عمر کی حدیں، 70 فیصد حاضری، معطلی کا اصول اور کاغذات سرکاری بی آئی ایس پی صفحے سے لیے گئے۔" }
+    }
+  },
+  {
+    "id": "bisp-nashonuma",
+    "shortName": "Nashonuma",
+    "name": { "en": "Benazir Nashonuma (BISP maternal & child nutrition)", "ur": "بینظیر نشوونما (بی آئی ایس پی)" },
+    "category": ["nutrition", "health", "cash"],
+    "description": {
+      "en": "Nutrition support and stipends for pregnant or breastfeeding women and children under two in Kafaalat households, in rollout areas.",
+      "ur": "کفالت گھرانوں کی حاملہ یا دودھ پلانے والی خواتین اور دو سال سے کم عمر بچوں کے لیے غذائی مدد اور وظیفہ (منتخب علاقوں میں)۔"
+    },
+    "provinces": "all",
+    "beneficiaries": { "en": "Pregnant or lactating women aged 18–59 enrolled in Kafaalat, and children under 2 of Kafaalat beneficiaries, living in rollout areas.", "ur": "کفالت میں شامل 18 تا 59 سال کی حاملہ یا دودھ پلانے والی خواتین، اور کفالت مستحقین کے دو سال سے کم عمر بچے، جو منتخب علاقوں میں رہتے ہوں۔" },
+    "keywords": ["nashonuma", "nashunuma", "pregnant", "hamla", "pregnancy", "breastfeeding", "lactating", "doodh", "baby", "infant", "nutrition", "ghiza", "health", "حاملہ", "نشوونما", "دودھ", "غذا", "بچہ", "صحت"],
+    "hardConditions": [
+      { "id": "kafaalat", "label": { "en": "Enrolled as a Benazir Kafaalat beneficiary", "ur": "بینظیر کفالت میں بطور مستحق شامل" },
+        "rule": { "field": "bispStatus", "op": "eq", "value": "beneficiary" },
+        "ifNotMet": { "en": "Nashonuma is for women and children of Kafaalat households. First check Kafaalat status on the 8171 portal.", "ur": "نشوونما کفالت گھرانوں کی خواتین اور بچوں کے لیے ہے۔ پہلے 8171 پورٹل پر کفالت کی حیثیت چیک کریں۔" } },
+      { "id": "mother-child", "label": { "en": "Pregnant/breastfeeding woman, or child under 2 in the household", "ur": "حاملہ/دودھ پلانے والی خاتون، یا گھر میں دو سال سے کم عمر بچہ" },
+        "anyOf": [ { "field": "isPregnantOrLactating", "op": "eq", "value": true }, { "field": "hasChildUnder2", "op": "eq", "value": true } ] }
+    ],
+    "officialVerification": [
+      { "en": "The programme operates only in rollout areas — confirm with BISP whether your area is covered.", "ur": "یہ پروگرام صرف منتخب علاقوں میں ہے — بی آئی ایس پی سے تصدیق کریں کہ آپ کا علاقہ شامل ہے یا نہیں۔" },
+      { "en": "Pregnancy screening at a registered health facility is required.", "ur": "رجسٹرڈ طبی مرکز پر حمل کی اسکریننگ لازمی ہے۔" }
+    ],
+    "relevanceSignals": [
+      { "label": { "en": "Pregnant or breastfeeding", "ur": "حاملہ یا دودھ پلانے والی" }, "rule": { "field": "isPregnantOrLactating", "op": "eq", "value": true } },
+      { "label": { "en": "Child under 2", "ur": "دو سال سے کم عمر بچہ" }, "rule": { "field": "hasChildUnder2", "op": "eq", "value": true } }
+    ],
+    "decision": "rules_then_official",
+    "documents": [
+      { "en": "Valid CNIC of the mother", "ur": "ماں کا کارآمد شناختی کارڈ" },
+      { "en": "NADRA Family Registration Certificate (FRC) for the child", "ur": "بچے کے لیے نادرا فیملی رجسٹریشن سرٹیفکیٹ (ایف آر سی)" },
+      { "en": "EPI immunisation card of the child", "ur": "بچے کا ای پی آئی حفاظتی ٹیکوں کا کارڈ" },
+      { "en": "Pregnancy screening from a registered health facility", "ur": "رجسٹرڈ طبی مرکز سے حمل کی اسکریننگ" }
+    ],
+    "procedure": [
+      { "en": "Confirm Kafaalat enrolment and whether your area is a Nashonuma rollout area.", "ur": "کفالت میں اندراج اور اپنے علاقے کے نشوونما میں شامل ہونے کی تصدیق کریں۔" },
+      { "en": "Get pregnancy screening at a registered health facility.", "ur": "رجسٹرڈ طبی مرکز پر حمل کی اسکریننگ کروائیں۔" },
+      { "en": "Follow BISP's official 'Nashonuma Registration Process' document for enrolment.", "ur": "اندراج کے لیے بی آئی ایس پی کی سرکاری 'نشوونما رجسٹریشن پراسیس' دستاویز پر عمل کریں۔" }
+    ],
+    "benefitNote": { "en": "The official page stated PKR 3,500 per quarter for a pregnant woman or a boy under 2, and PKR 4,000 for a girl under 2, on the verification date. Confirm with BISP.", "ur": "تصدیق کی تاریخ پر سرکاری صفحے کے مطابق حاملہ خاتون یا دو سال سے کم عمر لڑکے کے لیے 3,500 روپے اور لڑکی کے لیے 4,000 روپے فی سہ ماہی۔ بی آئی ایس پی سے تصدیق کریں۔" },
+    "checklist": [
+      { "id": "identified", "kind": "step", "label": { "en": "Programme identified", "ur": "پروگرام کی نشاندہی ہو گئی" }, "autoWhen": { "field": "assistanceTypes", "op": "truthy" } },
+      { "id": "cnic", "kind": "document", "label": { "en": "Mother's CNIC available", "ur": "ماں کا شناختی کارڈ موجود ہے" }, "autoWhen": { "field": "hasCNIC", "op": "eq", "value": true } },
+      { "id": "kafaalat", "kind": "verification", "label": { "en": "Kafaalat enrolment confirmed", "ur": "کفالت میں اندراج کی تصدیق" }, "autoWhen": { "field": "bispStatus", "op": "eq", "value": "beneficiary" } },
+      { "id": "area", "kind": "verification", "label": { "en": "Rollout area confirmed with BISP", "ur": "بی آئی ایس پی سے علاقے کی تصدیق" } },
+      { "id": "screening", "kind": "step", "label": { "en": "Pregnancy screening at registered facility", "ur": "رجسٹرڈ مرکز پر حمل کی اسکریننگ" } },
+      { "id": "frc-epi", "kind": "document", "label": { "en": "Child's FRC and EPI card ready", "ur": "بچے کا ایف آر سی اور ای پی آئی کارڈ تیار" } }
+    ],
+    "barriers": [
+      { "id": "not-rollout", "keywords": ["area", "ilaqa", "not available", "district", "علاقہ", "دستیاب نہیں"],
+        "title": { "en": "Programme not available in area", "ur": "علاقے میں پروگرام دستیاب نہیں" },
+        "explanation": { "en": "Nashonuma runs only in rollout areas, according to the official page.", "ur": "سرکاری صفحے کے مطابق نشوونما صرف منتخب علاقوں میں جاری ہے۔" },
+        "steps": [ { "en": "Ask the BISP helpline 0800-26477 or tehsil office whether your district is covered.", "ur": "بی آئی ایس پی ہیلپ لائن 0800-26477 یا تحصیل دفتر سے پوچھیں کہ کیا آپ کا ضلع شامل ہے۔" } ] }
+    ],
+    "sources": [
+      { "label": "BISP – Benazir Nashonuma (official)", "url": "https://bisp.gov.pk/Detail/YjAyMjI5ZDQtMTVkOC00YTNlLWE5NjctMjA1NTYwN2JhOTE3" }
+    ],
+    "verification": {
+      "status": "verified_official",
+      "verifiedOn": "2026-12-12",
+      "note": { "en": "Eligibility, documents and stipend amounts were read from the official BISP page. Enrolment steps are in a linked PDF that was not reviewed.", "ur": "اہلیت، کاغذات اور وظیفے کی رقم سرکاری بی آئی ایس پی صفحے سے لی گئی۔ اندراج کے مراحل ایک منسلک پی ڈی ایف میں ہیں جس کا جائزہ نہیں لیا گیا۔" }
+    }
+  },
+  {
+    "id": "peef-scholarships",
+    "shortName": "PEEF Scholarships",
+    "name": { "en": "Punjab Educational Endowment Fund (PEEF) Scholarships", "ur": "پنجاب ایجوکیشنل انڈاؤمنٹ فنڈ (پیف) اسکالرشپس" },
+    "category": ["education"],
+    "description": {
+      "en": "Scholarships for students of Punjab and, under specific categories, other provinces, AJK, Gilgit-Baltistan, ex-FATA and ICT. Applications are online.",
+      "ur": "پنجاب کے طلبہ اور مخصوص کیٹیگریز کے تحت دیگر صوبوں، آزاد کشمیر، گلگت بلتستان، سابق فاٹا اور اسلام آباد کے طلبہ کے لیے وظائف۔ درخواست آن لائن ہوتی ہے۔"
+    },
+    "provinces": "all",
+    "beneficiaries": { "en": "Students — specific criteria depend on the scholarship category.", "ur": "طلبہ — مخصوص شرائط وظیفے کی کیٹیگری پر منحصر ہیں۔" },
+    "keywords": ["peef", "scholarship", "wazifa", "student", "college", "university", "matric", "inter", "fees", "parhai", "padhai", "اسکالرشپ", "وظیفہ", "طالب علم", "کالج", "یونیورسٹی", "فیس"],
+    "hardConditions": [
+      { "id": "student", "label": { "en": "Applicant is a student", "ur": "درخواست گزار طالب علم ہے" },
+        "rule": { "field": "isStudent", "op": "eq", "value": true },
+        "ifNotMet": { "en": "PEEF scholarships are for students.", "ur": "پیف وظائف طلبہ کے لیے ہیں۔" } }
+    ],
+    "officialVerification": [
+      { "en": "Each scholarship category (e.g. Master Level, Outreach & Special Quota, Other Provinces, AJK) has its own criteria — check the category page on the PEEF portal.", "ur": "ہر وظیفہ کیٹیگری (مثلاً ماسٹر لیول، آؤٹ ریچ و خصوصی کوٹہ، دیگر صوبے، آزاد کشمیر) کی اپنی شرائط ہیں — پیف پورٹل پر کیٹیگری صفحہ دیکھیں۔" }
+    ],
+    "relevanceSignals": [
+      { "label": { "en": "Student in household", "ur": "گھر میں طالب علم" }, "rule": { "field": "isStudent", "op": "eq", "value": true } },
+      { "label": { "en": "Lives in Punjab", "ur": "پنجاب میں رہائش" }, "rule": { "field": "province", "op": "eq", "value": "punjab" } }
+    ],
+    "decision": "rules_then_official",
+    "documents": [
+      { "en": "Category-specific documents — listed on the PEEF scholarship portal", "ur": "کیٹیگری کے مطابق کاغذات — پیف اسکالرشپ پورٹل پر درج" }
+    ],
+    "procedure": [
+      { "en": "Open the official PEEF scholarship portal (scholarship.peef.org.pk) and choose your category.", "ur": "سرکاری پیف اسکالرشپ پورٹل (scholarship.peef.org.pk) کھولیں اور اپنی کیٹیگری منتخب کریں۔" },
+      { "en": "Read that category's criteria and deadline, then apply online.", "ur": "اس کیٹیگری کی شرائط اور آخری تاریخ پڑھیں، پھر آن لائن درخواست دیں۔" },
+      { "en": "For questions, email the official helpdesk: helpdesk@peef.org.pk.", "ur": "سوالات کے لیے سرکاری ہیلپ ڈیسک کو ای میل کریں: helpdesk@peef.org.pk" }
+    ],
+    "checklist": [
+      { "id": "identified", "kind": "step", "label": { "en": "Programme identified", "ur": "پروگرام کی نشاندہی ہو گئی" }, "autoWhen": { "field": "assistanceTypes", "op": "truthy" } },
+      { "id": "category", "kind": "info", "label": { "en": "Scholarship category chosen", "ur": "وظیفہ کیٹیگری منتخب کر لی" } },
+      { "id": "criteria", "kind": "verification", "label": { "en": "Category criteria and deadline read", "ur": "کیٹیگری کی شرائط اور آخری تاریخ پڑھ لی" } },
+      { "id": "docs", "kind": "document", "label": { "en": "Required documents collected", "ur": "مطلوبہ کاغذات جمع کر لیے" } },
+      { "id": "applied", "kind": "step", "label": { "en": "Online application submitted (by you)", "ur": "آن لائن درخواست جمع کرا دی (خود)" } }
+    ],
+    "barriers": [],
+    "sources": [
+      { "label": "PEEF – Scholarships (official)", "url": "https://www.peef.org.pk/peef-scholarships" },
+      { "label": "PEEF scholarship portal", "url": "https://scholarship.peef.org.pk/" }
+    ],
+    "verification": {
+      "status": "partially_verified",
+      "verifiedOn": "2026-12-12",
+      "note": { "en": "Coverage, categories, online application and helpdesk were confirmed on peef.org.pk. Income limits and document lists per category were not reviewed.", "ur": "دائرہ کار، کیٹیگریز، آن لائن درخواست اور ہیلپ ڈیسک کی تصدیق peef.org.pk سے کی گئی۔ ہر کیٹیگری کی آمدنی حد اور کاغذات کا جائزہ نہیں لیا گیا۔" }
+    }
+  },
+  {
+    "id": "pbm-ifa",
+    "shortName": "Bait-ul-Mal",
+    "name": { "en": "Pakistan Bait-ul-Mal – Individual Financial Assistance", "ur": "پاکستان بیت المال – انفرادی مالی امداد" },
+    "category": ["medical", "general"],
+    "description": {
+      "en": "Pakistan Bait-ul-Mal is a federal welfare body that offers individual financial assistance (for example for medical treatment). DEMONSTRATION RECORD: the official website could not be reached during verification.",
+      "ur": "پاکستان بیت المال ایک وفاقی فلاحی ادارہ ہے جو انفرادی مالی امداد (مثلاً علاج کے لیے) فراہم کرتا ہے۔ نمائشی ریکارڈ: تصدیق کے دوران سرکاری ویب سائٹ نہیں کھل سکی۔"
+    },
+    "provinces": "all",
+    "beneficiaries": { "en": "Not verified — confirm with Pakistan Bait-ul-Mal.", "ur": "تصدیق شدہ نہیں — پاکستان بیت المال سے تصدیق کریں۔" },
+    "keywords": ["bait", "baitulmal", "bait-ul-mal", "bait ul mal", "ilaj", "ilaaj", "hospital", "medical", "treatment", "operation", "dawai", "bemari", "bimar", "widow", "bewa", "yateem", "orphan", "disabled", "mazoor", "بیت المال", "علاج", "ہسپتال", "بیماری", "بیوہ", "یتیم", "معذور"],
+    "hardConditions": [],
+    "officialVerification": [
+      { "en": "Eligibility criteria and required documents could not be verified from the official website. Contact Pakistan Bait-ul-Mal directly.", "ur": "اہلیت کی شرائط اور کاغذات سرکاری ویب سائٹ سے تصدیق نہیں ہو سکے۔ براہِ راست پاکستان بیت المال سے رابطہ کریں۔" }
+    ],
+    "relevanceSignals": [
+      { "label": { "en": "Medical treatment need", "ur": "علاج کی ضرورت" }, "rule": { "field": "medicalNeed", "op": "eq", "value": true } },
+      { "label": { "en": "Widowed", "ur": "بیوہ" }, "rule": { "field": "maritalStatus", "op": "eq", "value": "widowed" } },
+      { "label": { "en": "Differently-abled person in household", "ur": "گھر میں معذور فرد" }, "rule": { "field": "hasDisabilityInHousehold", "op": "eq", "value": true } }
+    ],
+    "decision": "official_registry",
+    "documents": [
+      { "en": "Not verified — ask Pakistan Bait-ul-Mal for the current document list", "ur": "تصدیق شدہ نہیں — موجودہ کاغذات کی فہرست پاکستان بیت المال سے معلوم کریں" }
+    ],
+    "procedure": [
+      { "en": "Contact Pakistan Bait-ul-Mal (official website: pbm.gov.pk) to confirm the current application process.", "ur": "موجودہ طریقہ کار کی تصدیق کے لیے پاکستان بیت المال (سرکاری ویب سائٹ: pbm.gov.pk) سے رابطہ کریں۔" }
+    ],
+    "checklist": [
+      { "id": "identified", "kind": "step", "label": { "en": "Programme identified", "ur": "پروگرام کی نشاندہی ہو گئی" }, "autoWhen": { "field": "assistanceTypes", "op": "truthy" } },
+      { "id": "contact", "kind": "verification", "label": { "en": "Application process confirmed with Bait-ul-Mal", "ur": "بیت المال سے طریقہ کار کی تصدیق" } },
+      { "id": "docs", "kind": "document", "label": { "en": "Requested documents collected", "ur": "مطلوبہ کاغذات جمع کر لیے" } }
+    ],
+    "barriers": [],
+    "sources": [
+      { "label": "Pakistan Bait-ul-Mal (official website — showed a security-certificate error in our test)", "url": "https://www.pbm.gov.pk/" }
+    ],
+    "verification": {
+      "status": "unverified_demo",
+      "verifiedOn": "2026-12-12",
+      "note": { "en": "Demonstration record. The official website failed to load during verification, so no eligibility rules are applied.", "ur": "نمائشی ریکارڈ۔ تصدیق کے دوران سرکاری ویب سائٹ نہیں کھلی، اس لیے کوئی اہلیت اصول لاگو نہیں کیا گیا۔" }
+    }
+  }
+]
