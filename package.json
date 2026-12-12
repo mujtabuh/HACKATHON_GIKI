@@ -12,7 +12,7 @@
     "start": "tsx server/index.ts",
     "test": "tsx tests/run.ts",
     "build:vercel": "npm run build && node scripts/build-vercel.mjs",
-    "deploy": "npm run build:vercel && vercel deploy --prebuilt --prod"
+    "deploy": "npm run build:vercel && npx vercel@latest deploy --prebuilt --prod"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
@@ -34,7 +34,6 @@
     "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vercel": "^69.1.0",
     "vite": "^8.4.2"
   }
 }
