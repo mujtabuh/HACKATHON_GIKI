@@ -1,5 +1,7 @@
 node_modules
 dist
-.env
 *.log
 .vercel
+# secrets: .env, .env.local (Vercel), etc. — but keep the example
+.env*
+!.env.example
